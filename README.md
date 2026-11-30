@@ -3,7 +3,7 @@
 Cardápio digital no QR Code com pedido pelo WhatsApp, painel do restaurante e painel admin da plataforma.
 Domínio: **foodporn.com.br** (garcononline.com.br redireciona para ele)
 
-Inclui a landing da marca FOODPORN com a vitrine de e-books (Hotmart). Capas e logo em `public/fp/`.
+Inclui a landing da marca FOODPORN (modelo gratuito para restaurantes, sustentado por publicidade) com a vitrine de e-books (Hotmart). Capas e logo em `public/fp/`.
 
 Stack: React (Vite) no **Cloudflare Pages** + Pages Functions (`functions/`) + Supabase (banco, login, tempo real, fotos) + Gemini (leitura de cardápio).
 

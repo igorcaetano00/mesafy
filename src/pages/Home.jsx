@@ -4,14 +4,13 @@ import QRCode from 'qrcode'
 import '../styles/landing.css'
 
 // ===== Configuração comercial (um lugar só) =====
-const PRECO_MES = 149.9
-const PRECO_ANO = 1199
-const LINK_MENSAL = 'https://www.asaas.com/000/c/s2zixj3vfwpkoyf7'
-const LINK_ANUAL = 'https://www.asaas.com/000/c/cdkuyf36tv3frp5d'
+// Modelo: cardápio gratuito para o restaurante, sustentado por publicidade discreta.
 const WHATSAPP = '5527998816621' // Igor Caetano, criador da FOODPORN
 const DEMO = '/jhonnys-garage'
-const IMG = 'https://xdmfgvvsawlfyqldbvjx.supabase.co/storage/v1/object/public/fotos/mesafy/'
 const HM = 'https://hotmart.com/pt-br/marketplace/produtos/'
+
+const MSG_RESTAURANTE = 'Olá Igor! Tenho um restaurante e quero o cardápio digital gratuito da FOODPORN.\n\nNome do estabelecimento:\nCidade:\nTipo (bar, restaurante, hamburgueria...):'
+const MSG_ANUNCIANTE = 'Olá Igor! Quero anunciar nos cardápios da FOODPORN.\n\nEmpresa:\nSegmento:\nCidades ou bairros de interesse:'
 
 // ===== E-books FOODPORN (Hotmart) =====
 const MANUAL = {
@@ -36,60 +35,79 @@ const hm = (e) => `${HM}${e.slug}/${e.code}`
 const brl = (v, dec = 2) => 'R$ ' + v.toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 const zap = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
 
-const ZapIcon = () => <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z" /></svg>
+const ZapIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.5-.3z" /></svg>
 const BookIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a2.5 2.5 0 0 0 0 5H20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 
+// Celular com o cardápio e um espaço publicitário entre categorias: a ideia inteira em uma tela.
 function Phone() {
   return (
     <div className="phone" aria-hidden="true"><div className="scr">
-      <div className="ph-hero"><div className="t">Jhonny's<span>Garage</span></div></div>
+      <div className="ph-hero"><div className="t">Jhonny's<span>Garage</span></div><span className="ph-open">Aberto até 23h</span></div>
       <div className="ph-tabs"><i className="on">Lanches</i><i>Petiscos</i><i>Carnes</i><i>Drinks</i><i>Cervejas</i></div>
       <div className="ph-item in"><div><b>Ozzy</b><small>Duplo blend, bacon, banana, coalho e mel</small></div><span className="pr">R$ 50</span><span className="q">2</span></div>
       <div className="ph-item"><div><b>Smash Duplo</b><small>Duplo blend, duplo cheddar, bacon</small></div><span className="pr">R$ 36</span><span className="q">+</span></div>
-      <div className="ph-item"><div><b>Bolinho de Costela</b><small>8 unidades</small></div><span className="pr">R$ 55</span><span className="q">+</span></div>
+      <div className="ph-ad"><small>Publicidade</small><div className="ban"><b>Sua marca aqui</b><span>Para quem está à mesa, agora</span></div></div>
       <div className="ph-item"><div><b>Heineken 600ml</b><small>Sempre trincando</small></div><span className="pr">R$ 16</span><span className="q">+</span></div>
-      <div className="ph-cart"><span>2 itens · Ver pedido</span><b>R$ 100,00</b></div>
+      <div className="ph-cart"><span>Ver pedido (2)</span><b>R$ 100,00</b></div>
     </div></div>
   )
 }
 
+// A comanda: o pedido exatamente como chega no WhatsApp do restaurante.
+function Comanda() {
+  return (
+    <figure className="comanda" aria-label="Exemplo de pedido recebido no WhatsApp">
+      <div className="cm-head"><b>Novo pedido</b><span>#JG-0125</span></div>
+      <dl className="cm-meta">
+        <div><dt>Cliente</dt><dd>João Silva</dd></div>
+        <div><dt>Modalidade</dt><dd>Mesa 08</dd></div>
+      </dl>
+      <ul className="cm-items">
+        <li><span>2x Ozzy</span><i /><b>R$ 100,00</b></li>
+        <li><span>1x Heineken 600ml</span><i /><b>R$ 16,00</b></li>
+      </ul>
+      <p className="cm-obs">Obs.: um dos burgers sem banana.</p>
+      <div className="cm-total"><span>Total</span><b>R$ 116,00</b></div>
+      <figcaption>Pagamento: Pix · Pedido gerado pelo FOODPORN Menu</figcaption>
+    </figure>
+  )
+}
+
 export default function Home() {
-  const [plano, setPlano] = useState('anual')
   const [tema, setTema] = useState('Todos')
   const qr = useRef()
   useEffect(() => {
-    document.title = 'FOODPORN | Cardápio digital com pedido no WhatsApp e e-books para negócios de comida'
+    document.title = 'FOODPORN Menu | Cardápio digital gratuito com pedido no WhatsApp'
     if (qr.current) QRCode.toCanvas(qr.current, window.location.origin + DEMO, { width: 150, margin: 1, color: { dark: '#141111', light: '#ffffff' } })
   }, [])
-  const link = plano === 'anual' ? LINK_ANUAL : LINK_MENSAL
   const lista = tema === 'Todos' ? EBOOKS : EBOOKS.filter(e => e.tema === tema)
 
   return (
-    <div className="lp">
+    <div className="lp lp2">
       <header className="lp-nav"><div className="wrap">
         <a className="lp-logo" href="#topo" aria-label="FOODPORN"><img src="/fp/logo.webp" alt="" width="34" height="34" /><span>FOODPORN</span></a>
         <nav>
-          <a href="#menu" className="hide">Cardápio digital</a>
-          <a href="#preco" className="hide">Preço</a>
+          <a href="#restaurantes" className="hide">Restaurantes</a>
+          <a href="#anunciantes" className="hide">Anunciantes</a>
           <a href="#ebooks" className="nav-ebooks"><BookIcon />E-books</a>
           <Link to="/login" className="hide">Entrar</Link>
-          <a className="btn" href="#preco">Assinar</a>
+          <a className="btn" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero grátis</a>
         </nav>
       </div></header>
 
       <section className="lp-hero" id="topo"><div className="bg" /><div className="wrap">
         <div>
-          <div className="eyebrow">FOODPORN Menu · cardápio digital</div>
-          <h1>Cardápio que dá fome. Pedido que cai no <em>WhatsApp</em>.</h1>
-          <p className="lead">QR Code na mesa, fotos que vendem e o pedido direto no seu WhatsApp e na cozinha, na hora. Valor fixo por mês, zero comissão por pedido.</p>
+          <div className="eyebrow">FOODPORN Menu · cardápio digital gratuito</div>
+          <h1>Cardápio digital com pedido no WhatsApp. De graça, de verdade.</h1>
+          <p className="lead">Seu cardápio digital, seus pedidos organizados e sua operação mais moderna. Sem mensalidade, sem comissão por pedido, sem pegadinha.</p>
           <div className="ctas">
-            <a className="btn big glow" href="#preco">Quero no meu negócio</a>
-            <a className="btn big ghost" href={DEMO} target="_blank" rel="noopener">Ver um cardápio em operação</a>
+            <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero meu cardápio grátis</a>
+            <a className="btn big ghost" href="#anunciantes">Quero anunciar</a>
           </div>
           <div className="stats">
+            <div className="stat"><b>R$ 0</b><span>de mensalidade</span></div>
             <div className="stat"><b>0%</b><span>de comissão</span></div>
-            <div className="stat"><b>1 dia</b><span>para estar no ar</span></div>
-            <div className="stat"><b>R$ 0</b><span>por pedido</span></div>
+            <div className="stat"><b>0 apps</b><span>para o cliente baixar</span></div>
           </div>
         </div>
         <Phone />
@@ -99,7 +117,7 @@ export default function Home() {
         <span>Em operação em <b>São Domingos do Norte, ES</b></span>
         <span>Funciona com o <b>WhatsApp que você já usa</b></span>
         <span>Cliente <b>não instala nada</b></span>
-        <span>Pix, boleto ou cartão</span>
+        <span>Montagem do cardápio <b>inclusa</b></span>
       </div></div>
 
       <section className="lp-doors"><div className="wrap">
@@ -109,17 +127,17 @@ export default function Home() {
           <p className="lead">A FOODPORN nasceu da fotografia e do marketing de comida. Hoje entrega a ferramenta e o conhecimento.</p>
         </div>
         <div className="doors">
-          <a className="door" href="#menu">
+          <a className="door" href="#restaurantes">
             <span className="tag">Ferramenta</span>
             <h3>FOODPORN Menu</h3>
-            <p>Cardápio digital no QR Code com pedido pelo WhatsApp, painel da cozinha em tempo real e fotos por IA. Sem comissão.</p>
-            <span className="go">A partir de {brl(PRECO_ANO / 12)}/mês →</span>
+            <p>Cardápio digital no QR Code com pedido pelo WhatsApp, painel de preços e montagem inclusa. Grátis para o restaurante.</p>
+            <span className="go">R$ 0 por mês, sem comissão</span>
           </a>
           <a className="door alt" href="#ebooks">
             <span className="tag">Conhecimento</span>
             <h3>E-books FOODPORN</h3>
             <p>Foto, cardápio, delivery, Instagram, preço e posicionamento. Guias práticos para quem vive de comida.</p>
-            <span className="go">A partir de R$ 37 →</span>
+            <span className="go">A partir de R$ 37</span>
             <div className="covers" aria-hidden="true">
               {['K105427005E', 'U105427617Y', 'I105427732X'].map(c => <img key={c} src={`/fp/${c}.webp`} alt="" loading="lazy" />)}
             </div>
@@ -131,86 +149,114 @@ export default function Home() {
         <div className="eyebrow">A conta que ninguém faz</div>
         <h2>Todo pedido pelo aplicativo sai <em>mais caro</em> do que parece.</h2>
         <div className="pain">
-          <div className="card"><div className="v">12% a 27%</div><h3>De comissão por pedido</h3><p>Em R$ 20 mil de vendas no mês, são R$ 2.400 a R$ 5.400 que saem do seu caixa direto para o aplicativo.</p></div>
-          <div className="card"><div className="v">0</div><h3>Contatos que ficam com você</h3><p>O cliente é do aplicativo, não seu. Você não tem o celular dele para avisar da promoção de quinta.</p></div>
-          <div className="card"><div className="v">1 em 10</div><h3>Pedidos anotados errado</h3><p>Garçom anota, cozinha interpreta, cliente reclama. Prato refeito é custo que não aparece no caixa, mas sai do lucro.</p></div>
+          <div className="card"><div className="v">Comissão</div><h3>Em cada pedido</h3><p>No marketplace, uma parte de toda venda sai do seu caixa direto para o aplicativo. Aqui, nenhuma.</p></div>
+          <div className="card"><div className="v">0</div><h3>Contatos que ficam com você</h3><p>No aplicativo, a conversa é dele. Com o FOODPORN Menu, o pedido chega no seu WhatsApp.</p></div>
+          <div className="card"><div className="v">Refação</div><h3>Pedido anotado errado</h3><p>Garçom anota, cozinha interpreta, cliente reclama. Prato refeito é custo que não aparece no caixa, mas sai do lucro.</p></div>
         </div>
       </div></section>
 
-      <section id="menu"><div className="wrap">
-        <div className="eyebrow">Como funciona o FOODPORN Menu</div>
-        <h2>Três passos. <em>Nada</em> para o cliente aprender.</h2>
-        <div className="split" style={{ marginTop: 28 }}>
-          <img src={IMG + 'lp-celular.jpg'} alt="Cliente escolhendo no cardápio digital pelo celular" loading="lazy" />
-          <ul>
-            <li><span className="dot">1</span><div><b>QR Code na mesa</b><span>Você imprime o QR que o painel gera. Cola na mesa, no balcão, no cardápio físico.</span></div></li>
-            <li><span className="dot">2</span><div><b>Cliente escolhe e envia</b><span>Abre no navegador, com foto e preço. Informa nome e mesa, toca em enviar. O WhatsApp abre com o pedido pronto.</span></div></li>
-            <li><span className="dot">3</span><div><b>Pedido na cozinha</b><span>Chega no seu WhatsApp e no painel ao mesmo tempo, com som. Aceitar, preparar, pronto, entregue.</span></div></li>
-          </ul>
+      <section className="lp-model"><div className="wrap">
+        <div className="lp-center">
+          <h2>Como pode ser grátis? <em>A conta é simples.</em></h2>
+          <p className="lead">Quem paga é a marca que quer aparecer no celular de quem está à mesa. O restaurante usa sem custo, e o cliente pede sem baixar nada.</p>
         </div>
+        <ol className="flow">
+          <li><span className="who">Restaurante</span><b>Recebe o cardápio digital sem pagar nada</b><p>QR Code, pedido no WhatsApp e painel para preços e disponibilidade.</p></li>
+          <li><span className="who">Cliente</span><b>Abre o cardápio no celular e faz o pedido</b><p>Sem app, sem cadastro para olhar. Os dados dele não são vendidos para ninguém.</p></li>
+          <li><span className="who">Anunciante</span><b>Paga para aparecer, com discrição</b><p>Banners identificados como publicidade, entre as categorias. Nada de pop-up ou som.</p></li>
+        </ol>
       </div></section>
 
-      <section className="alt"><div className="wrap">
-        <div className="split rev">
-          <img src={IMG + 'lp-dono.jpg'} alt="Dono de bar com o painel de pedidos no tablet" loading="lazy" />
+      <section className="alt" id="restaurantes"><div className="wrap">
+        <div className="split">
           <div>
-            <div className="eyebrow">Painel do dono</div>
-            <h2>Você vê tudo. <em>Sem depender</em> de ninguém.</h2>
+            <div className="eyebrow">Para restaurantes</div>
+            <h2>O pedido chega <em>pronto</em>, como uma comanda.</h2>
+            <p className="lead">Nada de pedido anotado errado. O cliente escolhe, informa mesa ou endereço, e o seu WhatsApp recebe tudo organizado, com número, itens, observações e total.</p>
             <ul>
-              <li><span className="dot">✓</span><div><b>Pedidos em tempo real</b><span>Tela para o balcão ou a cozinha. Toca um som a cada pedido novo.</span></div></li>
-              <li><span className="dot">✓</span><div><b>Mudou o preço? Muda na hora</b><span>Acabou o item? Marca "esgotado" com um toque e some do cardápio.</span></div></li>
-              <li><span className="dot">✓</span><div><b>Mais vendidos e clientes</b><span>Faturamento por dia, ticket médio e a lista de quem pediu, com celular.</span></div></li>
-              <li><span className="dot">✓</span><div><b>Fotos geradas por IA</b><span>Não tem foto profissional? A gente gera imagens dos seus pratos, no padrão FOODPORN.</span></div></li>
+              <li><span className="dot">1</span><div><b>Chame no WhatsApp</b><span>Mande o cardápio atual em PDF ou foto. A gente monta tudo, com a sua identidade.</span></div></li>
+              <li><span className="dot">2</span><div><b>Receba o QR Code</b><span>Com arte pronta para placa, display de mesa e adesivo. Imprima e cole.</span></div></li>
+              <li><span className="dot">3</span><div><b>Receba pedidos</b><span>Consumo no local e retirada. Delivery com taxa por bairro em liberação gradual.</span></div></li>
             </ul>
           </div>
+          <Comanda />
         </div>
       </div></section>
 
       <section><div className="wrap">
-        <div className="eyebrow">Cliente piloto</div>
+        <h2>Feito para quem não tem tempo para <em>sistema</em>.</h2>
+        <div className="feats">
+          <div className="card"><h3>Preço e disponibilidade na hora</h3><p>Acabou o item? Um toque no painel pelo celular e ele sai do cardápio.</p></div>
+          <div className="card"><h3>A sua cara, não a de um aplicativo</h3><p>Logo, capa, cores e fotos do seu estabelecimento. Endereço próprio, como foodporn.com.br/seu-bar.</p></div>
+          <div className="card"><h3>Mudanças maiores, a gente faz</h3><p>Prato novo, foto nova, categoria nova: abra uma solicitação no painel e nossa equipe atualiza.</p></div>
+          <div className="card"><h3>Números do seu cardápio</h3><p>Acessos, pedidos gerados e os itens mais pedidos, por período.</p></div>
+          <div className="card"><h3>Cliente com cadastro rápido</h3><p>Ele informa os dados no primeiro pedido e não precisa repetir nos próximos, em nenhum restaurante da rede.</p></div>
+          <div className="card"><h3>Você não paga, e ponto</h3><p>Sem mensalidade, sem taxa por pedido, sem fidelidade. A receita de publicidade é da plataforma.</p></div>
+        </div>
+      </div></section>
+
+      <section className="alt"><div className="wrap">
+        <h2>Papel, aplicativo ou <em>FOODPORN Menu</em>?</h2>
+        <div className="tbl-wrap"><table>
+          <thead><tr><th></th><th>Papel e anotação</th><th>Marketplace</th><th className="me">FOODPORN Menu</th></tr></thead>
+          <tbody>
+            <tr><td>Mensalidade</td><td>Reimpressão a cada mudança</td><td>Plano mensal</td><td className="me">R$ 0</td></tr>
+            <tr><td>Comissão por pedido</td><td>Não</td><td>Sim, sobre cada pedido</td><td className="me">Não</td></tr>
+            <tr><td>Cliente precisa baixar app</td><td>Não</td><td>Sim</td><td className="me">Não</td></tr>
+            <tr><td>Conversa com o cliente</td><td>No balcão</td><td>Pelo app deles</td><td className="me">No seu WhatsApp</td></tr>
+            <tr><td>Mudar preço ou item</td><td>Reimprimir</td><td>Pelo app deles</td><td className="me">Na hora, no seu painel</td></tr>
+            <tr><td>Identidade visual</td><td>A sua</td><td>A deles</td><td className="me">A sua</td></tr>
+          </tbody>
+        </table></div>
+      </div></section>
+
+      <section><div className="wrap">
         <div className="case">
           <div>
+            <div className="eyebrow">Cliente piloto</div>
             <h2>Jhonny's Garage, <em>em operação</em>.</h2>
-            <p className="case-txt">Hamburgueria e petiscaria em São Domingos do Norte (ES). Os 110 itens do cardápio entraram no ar em um dia, com pedido pelo QR Code da mesa direto no WhatsApp da casa. Como cliente piloto, o Jhonny's usa o FOODPORN Menu no dia a dia e ajuda a definir as próximas melhorias.</p>
-            <div className="who"><b>Cardápio real</b> · navegue à vontade. Pedidos enviados chegam de verdade na cozinha do Jhonny's.</div>
+            <p className="case-txt">Hamburgueria e petiscaria em São Domingos do Norte (ES). Os 110 itens do cardápio entraram no ar em um dia, com pedido pelo QR Code da mesa direto no WhatsApp da casa.</p>
+            <p className="case-note">Cardápio real: navegue à vontade. Pedidos enviados chegam de verdade na cozinha do Jhonny's.</p>
             <div style={{ marginTop: 20 }}><a className="btn big" href={DEMO} target="_blank" rel="noopener">Ver o cardápio do Jhonny's</a></div>
           </div>
           <div className="qr"><canvas ref={qr} /><small>Aponte a câmera e veja como o cliente vê</small></div>
         </div>
       </div></section>
 
-      <section className="lp-price alt" id="preco"><div className="wrap">
-        <div className="lp-center">
-          <div className="eyebrow">FOODPORN Menu · preço único</div>
-          <h2>Um plano. <em>Tudo incluso</em>.</h2>
-          <p className="lead">Menos do que a comissão de três pedidos por dia.</p>
-        </div>
-        <div className="box">
-          <div className="plans">
-            <button type="button" className={'plan' + (plano === 'mensal' ? ' on' : '')} onClick={() => setPlano('mensal')}>
-              <div className="l">Mensal</div><div className="v">{brl(PRECO_MES)}<small> /mês</small></div><div className="eq">Sem fidelidade</div>
-            </button>
-            <button type="button" className={'plan' + (plano === 'anual' ? ' on' : '')} onClick={() => setPlano('anual')}>
-              <span className="tag">Mais escolhido</span>
-              <div className="l">Anual</div><div className="v">{brl(PRECO_ANO)}<small> /ano</small></div><div className="eq">Sai por {brl(PRECO_ANO / 12)}/mês · 2 meses grátis</div>
-            </button>
+      <section className="lp-ads alt" id="anunciantes"><div className="wrap">
+        <div className="ads-grid">
+          <div>
+            <div className="eyebrow">Para anunciantes</div>
+            <h2>Sua marca no celular de quem <em>está à mesa</em>.</h2>
+            <p className="lead">Bares e restaurantes concentram gente com tempo, atenção e disposição para consumir. Apareça no cardápio dos lugares que o seu cliente frequenta, no bairro, na cidade ou na região.</p>
+            <div className="ctas">
+              <a className="btn big glow" href={zap(MSG_ANUNCIANTE)} target="_blank" rel="noopener">Quero anunciar</a>
+            </div>
+            <p className="fine-left">Primeiras praças no Espírito Santo. Reservas por ordem de contato.</p>
           </div>
-          <ul>
-            <li>Cardápio digital com a sua identidade + QR Code</li>
-            <li>Pedido pelo WhatsApp, sem taxa por pedido</li>
-            <li>Painel de pedidos em tempo real (cozinha e balcão)</li>
-            <li>Painel para editar itens, preços, fotos e "esgotado"</li>
-            <li>Fotos dos pratos geradas por IA</li>
-            <li>Relatórios: mais vendidos, faturamento, clientes</li>
-            <li>Montagem do cardápio inclusa: manda foto ou PDF e a gente sobe</li>
-            <li>Suporte direto no WhatsApp com quem criou o sistema</li>
-            {plano === 'anual' && <li>Domínio próprio (ex.: cardapiodoseubar.com.br)</li>}
-          </ul>
-          <a className="btn big glow" href={link} target="_blank" rel="noopener" style={{ width: '100%' }}>
-            {plano === 'anual' ? `Assinar anual por ${brl(PRECO_ANO)}` : `Assinar mensal por ${brl(PRECO_MES)}`}
-          </a>
-          <div className="guar"><span style={{ fontSize: 26 }}>🛡️</span><div><b>Sem risco</b>Não gostou em 7 dias? Devolvemos o valor. Sem pergunta, sem burocracia.</div></div>
-          <p className="fine">Pix, boleto ou cartão. Acesso ao painel no mesmo dia do pagamento.</p>
+          <div className="slots" aria-label="Posições de anúncio no cardápio">
+            <div className="slot-phone" aria-hidden="true">
+              <div className="sp-cover" />
+              <div className="sp-ad on"><span>Topo do cardápio</span></div>
+              <div className="sp-line" /><div className="sp-line short" />
+              <div className="sp-ad on"><span>Entre categorias</span></div>
+              <div className="sp-line" /><div className="sp-line short" /><div className="sp-line" />
+              <div className="sp-ad on"><span>Final do cardápio</span></div>
+            </div>
+            <ul className="slot-list">
+              <li><b>Banner principal</b><span>1200 x 400, no início do cardápio</span></li>
+              <li><b>Banner entre categorias</b><span>1200 x 300, no meio da navegação</span></li>
+              <li><b>Carrossel</b><span>Várias peças em rotação no mesmo espaço</span></li>
+              <li><b>Banner quadrado</b><span>600 x 600, no final do cardápio</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="feats ads-feats">
+          <div className="card"><h3>Segmentação por lugar</h3><p>Um restaurante, vários, um bairro, uma cidade, um estado ou toda a rede. Dá para combinar.</p></div>
+          <div className="card"><h3>Visualização que conta de verdade</h3><p>Só registramos quando pelo menos metade do banner fica na tela por um segundo. Cliques repetidos e robôs ficam de fora.</p></div>
+          <div className="card"><h3>Relatório da sua campanha</h3><p>Visualizações e cliques por período, no seu painel. Sem números estimados vendidos como audiência.</p></div>
+          <div className="card"><h3>Destino do seu jeito</h3><p>WhatsApp, Instagram, site, loja virtual ou landing page.</p></div>
         </div>
       </div></section>
 
@@ -242,7 +288,7 @@ export default function Home() {
               <span className="tema">{e.tema}</span>
               <h3>{e.titulo}</h3>
               <p>{e.sub}</p>
-              <div className="price"><s>R$ 67</s><b>R$ 37</b><span className="go">Comprar →</span></div>
+              <div className="price"><s>R$ 67</s><b>R$ 37</b><span className="go">Comprar</span></div>
             </a>
           ))}
         </div>
@@ -250,57 +296,40 @@ export default function Home() {
       </div></section>
 
       <section className="alt"><div className="wrap">
-        <div className="eyebrow">Comparativo</div>
-        <h2>Papel, aplicativo ou <em>FOODPORN Menu</em>?</h2>
-        <div className="tbl-wrap"><table>
-          <thead><tr><th></th><th>Papel + anotação</th><th>Marketplace</th><th className="me">FOODPORN Menu</th></tr></thead>
-          <tbody>
-            <tr><td>Custo em R$ 20 mil/mês de vendas</td><td>Reimpressão e erro de pedido</td><td>R$ 2.400 a R$ 5.400</td><td className="me">R$ 149,90</td></tr>
-            <tr><td>Cliente precisa baixar app</td><td>Não</td><td>Sim</td><td className="me">Não</td></tr>
-            <tr><td>Contato do cliente fica com você</td><td>Não</td><td>Não</td><td className="me">Sim, no seu WhatsApp</td></tr>
-            <tr><td>Mudar preço ou item</td><td>Reimprimir</td><td>Pelo app deles</td><td className="me">Na hora, no seu painel</td></tr>
-            <tr><td>Identidade visual</td><td>A sua</td><td>A deles</td><td className="me">A sua</td></tr>
-            <tr><td>Pedido chega na cozinha</td><td>Pelo garçom</td><td>Pela impressora deles</td><td className="me">Painel em tempo real</td></tr>
-          </tbody>
-        </table></div>
-      </div></section>
-
-      <section><div className="wrap">
-        <div className="eyebrow">Perguntas frequentes</div>
-        <h2>O que todo dono <em>pergunta</em>.</h2>
+        <h2>Perguntas <em>frequentes</em>.</h2>
         <div style={{ marginTop: 20 }}>
-          <details><summary>Preciso de WhatsApp Business ou número novo?</summary><p>Não. Funciona com o WhatsApp que você já usa. O pedido chega como uma mensagem normal. Se quiser organizar com etiquetas, o WhatsApp Business gratuito ajuda, mas não é obrigatório.</p></details>
-          <details><summary>Meu cliente precisa instalar alguma coisa?</summary><p>Não. O QR abre o cardápio no navegador do celular. O único aplicativo envolvido é o WhatsApp, que ele já tem.</p></details>
-          <details><summary>Quem monta o cardápio?</summary><p>A gente. Você manda foto ou PDF do cardápio atual e em até um dia útil ele está no ar. Depois, você mesmo edita pelo painel quando quiser.</p></details>
-          <details><summary>Funciona para delivery?</summary><p>Hoje o foco é pedido na mesa e retirada no balcão. Delivery com taxa por bairro está em desenvolvimento e entra sem custo extra para quem já assina.</p></details>
-          <details><summary>Tem taxa por pedido ou por mesa?</summary><p>Nenhuma. O valor é fixo, independente de quantos pedidos, mesas ou itens você tiver.</p></details>
-          <details><summary>E se eu quiser cancelar?</summary><p>No mensal, cancela a qualquer momento e o cardápio fica no ar até o fim do período pago. No anual, você paga 10 meses e usa 12.</p></details>
-          <details><summary>Os e-books fazem parte da assinatura?</summary><p>Não. Os e-books são vendidos à parte pela Hotmart, com acesso imediato e garantia de 7 dias. Servem para qualquer negócio de comida, assinante ou não.</p></details>
-          <details><summary>Quem está por trás da FOODPORN?</summary><p>Igor Caetano, profissional de marketing e negócios do Espírito Santo, especializado em comida. O suporte é feito por ele, no WhatsApp, sem robô e sem fila.</p></details>
+          <details><summary>É grátis mesmo? Qual é a pegadinha?</summary><p>É grátis. O restaurante não paga mensalidade nem comissão. A plataforma se sustenta com anúncios discretos dentro do cardápio, sempre identificados como publicidade.</p></details>
+          <details><summary>O restaurante recebe parte da publicidade?</summary><p>Não. Em troca, o restaurante recebe a tecnologia sem custo. Toda a receita de anúncios fica com a plataforma, que banca servidores, montagem de cardápios e suporte.</p></details>
+          <details><summary>Um concorrente pode anunciar no meu cardápio?</summary><p>Todo anúncio passa por aprovação. Conflitos de interesse são avaliados caso a caso, e você pode pedir o bloqueio de concorrentes diretos.</p></details>
+          <details><summary>Os anúncios atrapalham o pedido?</summary><p>Não. Nada de pop-up, tela cheia ou som. Os banners ficam entre as categorias e nunca entre o produto e o botão de pedir.</p></details>
+          <details><summary>Meus clientes vão receber propaganda no WhatsApp ou no e-mail?</summary><p>Não. Os dados dos clientes não são vendidos nem repassados para anunciantes. O anunciante vê apenas números agregados de visualizações e cliques.</p></details>
+          <details><summary>Preciso de WhatsApp Business ou número novo?</summary><p>Não. Funciona com o WhatsApp que você já usa. O pedido chega como uma mensagem organizada.</p></details>
+          <details><summary>Quem monta o cardápio?</summary><p>A gente. Você manda o cardápio atual em PDF ou foto e recebe o link e o QR Code prontos. Preços e disponibilidade você muda sozinho no painel.</p></details>
+          <details><summary>Como anunciante, quanto custa?</summary><p>Depende da região, do número de restaurantes, do formato e do período. Chame no WhatsApp e montamos uma proposta para o seu objetivo.</p></details>
+          <details><summary>Quem está por trás da FOODPORN?</summary><p>Igor Caetano, profissional de marketing e negócios do Espírito Santo, especializado em comida. O atendimento é feito por ele, no WhatsApp.</p></details>
         </div>
         <div className="maker">
           <img className="av" src="/fp/logo.webp" alt="" width="72" height="72" />
           <div>
-            <div className="nm">Igor Caetano · criador da FOODPORN</div>
-            <p>Criei a FOODPORN para ajudar negócios de comida a vender pelo que têm de melhor: o produto. Primeiro com foto e conteúdo, agora com o cardápio digital. Qualquer dúvida, me chama direto. Respondo pessoalmente.</p>
+            <div className="nm">Igor Caetano, criador da FOODPORN</div>
+            <p>Criei a FOODPORN para ajudar negócios de comida a vender pelo que têm de melhor: o produto. Tecnologia boa não deveria ser privilégio de quem pode pagar mensalidade. Qualquer dúvida, me chama direto.</p>
             <div style={{ marginTop: 10 }}><a className="btn ghost" href={zap('Olá Igor! Vi o site da FOODPORN e quero saber mais sobre o FOODPORN Menu.')} target="_blank" rel="noopener">Falar com o Igor no WhatsApp</a></div>
           </div>
         </div>
       </div></section>
 
       <section className="lp-final"><div className="bg" /><div className="wrap">
-        <div className="eyebrow">Comece hoje</div>
-        <h2>Seu cardápio no ar <em>amanhã</em>.</h2>
-        <p className="lead" style={{ marginInline: 'auto' }}>Assine, mande o cardápio atual pelo WhatsApp e receba o QR Code pronto para imprimir.</p>
+        <h2>Seu cardápio no ar, <em>sem pagar nada</em>.</h2>
+        <p className="lead" style={{ marginInline: 'auto' }}>Mande o cardápio atual pelo WhatsApp e receba o link e o QR Code prontos para imprimir.</p>
         <div className="ctas">
-          <a className="btn big glow" href="#preco">Assinar o FOODPORN Menu</a>
-          <a className="btn big ghost" href="#ebooks">Ver os e-books</a>
+          <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero meu cardápio grátis</a>
+          <a className="btn big ghost" href={zap(MSG_ANUNCIANTE)} target="_blank" rel="noopener">Quero anunciar</a>
         </div>
       </div></section>
 
       <footer className="lp-foot"><div className="wrap">
-        <span><b>FOODPORN</b> · foodporn.com.br</span>
-        <span><a href="#ebooks">E-books</a> · <a href={zap('Olá Igor! Quero tirar uma dúvida sobre a FOODPORN.')} target="_blank" rel="noopener">WhatsApp</a> · <Link to="/login">Área do cliente</Link></span>
+        <span><b>FOODPORN</b> foodporn.com.br</span>
+        <span><a href="#restaurantes">Restaurantes</a> <a href="#anunciantes">Anunciantes</a> <a href="#ebooks">E-books</a> <Link to="/login">Área do cliente</Link></span>
         <span>Espírito Santo, Brasil</span>
       </div></footer>
 
