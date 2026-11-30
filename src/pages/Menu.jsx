@@ -75,6 +75,7 @@ export default function Menu({ slug: slugProp }) {
     if (!data) return
     document.title = data.restaurante.nome + ' | Cardápio'
     document.documentElement.style.setProperty('--neon', data.restaurante.cor || '#3dff8a')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141111')
   }, [data])
 
   // aba ativa acompanha a rolagem

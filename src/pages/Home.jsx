@@ -132,7 +132,7 @@ export default function Home() {
         <div>
           <div className="eyebrow">FOODPORN Menu · cardápio digital gratuito</div>
           <h1>Cardápio digital com pedido no WhatsApp. De graça, de verdade.</h1>
-          <p className="lead">Seu cardápio digital, seus pedidos organizados e sua operação mais moderna. Sem mensalidade, sem comissão por pedido, sem pegadinha.</p>
+          <p className="lead">Seu cardápio no QR Code, os pedidos organizados no seu WhatsApp e os preços que você muda na hora. Sem mensalidade, sem comissão por pedido e sem fidelidade.</p>
           <div className="ctas">
             <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Cadastrar meu restaurante</a>
             <Link className="btn big ghost" to="/prototipo">Ver demonstração</Link>
@@ -141,7 +141,7 @@ export default function Home() {
           <div className="stats">
             <div className="stat"><b>R$ 0</b><span>de mensalidade</span></div>
             <div className="stat"><b>0%</b><span>de comissão</span></div>
-            <div className="stat"><b>0 apps</b><span>para o cliente baixar</span></div>
+            <div className="stat"><b>1 dia</b><span>para estar no ar</span></div>
           </div>
         </div>
         <Phone />
@@ -181,9 +181,9 @@ export default function Home() {
 
       <section className="alt"><div className="wrap">
         <div className="eyebrow">A conta que ninguém faz</div>
-        <h2>Todo pedido pelo aplicativo sai <em>mais caro</em> do que parece.</h2>
+        <h2>Cada pedido pelo aplicativo deixa <em>uma parte no caminho</em>.</h2>
         <div className="pain">
-          <div className="card"><div className="v">Comissão</div><h3>Em cada pedido</h3><p>No marketplace, uma parte de toda venda sai do seu caixa direto para o aplicativo. Aqui, nenhuma.</p></div>
+          <div className="card"><div className="v">Comissão</div><h3>Em cada pedido</h3><p>No marketplace, uma parte de toda venda sai do seu caixa direto para o aplicativo. Aqui, 100% do valor fica com você.</p></div>
           <div className="card"><div className="v">0</div><h3>Contatos que ficam com você</h3><p>No aplicativo, a conversa é dele. Com o FOODPORN Menu, o pedido chega no seu WhatsApp.</p></div>
           <div className="card"><div className="v">Refação</div><h3>Pedido anotado errado</h3><p>Garçom anota, cozinha interpreta, cliente reclama. Prato refeito é custo que não aparece no caixa, mas sai do lucro.</p></div>
         </div>
@@ -272,7 +272,7 @@ export default function Home() {
             <div className="ctas">
               <a className="btn big glow" href={zap(MSG_ANUNCIANTE)} target="_blank" rel="noopener">Quero anunciar</a>
             </div>
-            <p className="fine-left">Primeiras praças no Espírito Santo. Reservas por ordem de contato.</p>
+            <p className="fine-left">Primeiras praças no Espírito Santo. Cada espaço comporta um número limitado de marcas em rotação, e as reservas seguem a ordem de contato: quem chega primeiro escolhe os restaurantes.</p>
           </div>
           <div className="slots" aria-label="Posições de anúncio no cardápio">
             <div className="slot-phone" aria-hidden="true">
@@ -311,6 +311,7 @@ export default function Home() {
                 <b className="ap-n">{p.nome}</b>
                 <div className="ap-v">{brl(p.mes)}<small> /mês</small></div>
                 <span className="ap-d">{p.desc ? `${Math.round(p.desc * 100)}% off · ${brl(p.total)} no período` : 'Sem fidelidade'}</span>
+                {p.desc > 0 && <span className="ap-eco">Economia de {brl(AD_MENSAL * p.meses - p.total)}</span>}
                 <a className={'btn' + (p.destaque ? ' glow' : ' ghost')} href={zap(`Olá Igor! Quero anunciar no plano ${p.nome} (${brl(p.mes)}/mês por cardápio).\n\nEmpresa:\nSegmento:\nRestaurantes ou cidades de interesse:`)} target="_blank" rel="noopener">Quero o {p.nome.toLowerCase()}</a>
               </div>
             ))}
@@ -387,7 +388,7 @@ export default function Home() {
         <div className="maker">
           <img className="av" src="/fp/logo.webp" alt="" width="72" height="72" />
           <div>
-            <div className="nm">Igor Caetano, criador da FOODPORN</div>
+            <div className="nm">Igor Caetano, criador da FOODPORN · feito no Espírito Santo</div>
             <p>Criei a FOODPORN para ajudar negócios de comida a vender pelo que têm de melhor: o produto. Tecnologia boa não deveria ser privilégio de quem pode pagar mensalidade. Qualquer dúvida, me chama direto.</p>
             <div style={{ marginTop: 10 }}><a className="btn ghost" href={zap('Olá Igor! Vi o site da FOODPORN e quero saber mais sobre o FOODPORN Menu.')} target="_blank" rel="noopener">Falar com o Igor no WhatsApp</a></div>
           </div>
@@ -395,8 +396,8 @@ export default function Home() {
       </div></section>
 
       <section className="lp-final"><div className="bg" /><div className="wrap">
-        <h2>Seu cardápio no ar, <em>sem pagar nada</em>.</h2>
-        <p className="lead" style={{ marginInline: 'auto' }}>Mande o cardápio atual pelo WhatsApp e receba o link e o QR Code prontos para imprimir.</p>
+        <h2>Seu cardápio no ar em 1 dia, <em>sem pagar nada</em>.</h2>
+        <p className="lead" style={{ marginInline: 'auto' }}>Mande o cardápio atual pelo WhatsApp. A gente monta, você confere e recebe o link e o QR Code prontos para imprimir.</p>
         <div className="ctas">
           <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Cadastrar meu restaurante</a>
           <Link className="btn big ghost" to="/prototipo">Ver demonstração</Link>

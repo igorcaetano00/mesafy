@@ -333,3 +333,77 @@
 @media (max-width:980px){.ap-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.ad-exemplo{grid-template-columns:1fr}}
 @media (max-width:520px){.ap-grid{grid-template-columns:1fr}.ae-kpis b{font-size:22px}}
+
+/* =====================================================================
+   Tema claro da landing (psicologia das cores aplicada ao público):
+   - Base clara e quente: acolhe o dono de restaurante, valoriza comida e foto
+   - Laranja FOODPORN só nas ações: energia, apetite e decisão
+   - Verde para "grátis / sem custo" e WhatsApp: segurança e dinheiro no bolso
+   - Azul-ardósia só na área de anunciantes: confiança B2B, longe da comida
+   - O celular do cardápio continua escuro: é o estilo do restaurante
+   ===================================================================== */
+.lp2{--bg:#FFFFFF;--bg2:#FFF6EE;--line:#EEDFD2;--fg:#2A1C14;--muted:#6B5A4E;--cream:#2A1C14;--amber-t:#9A5600;--ok:#1E7A46;--ok-bg:#EAF7EF;--slate:#2F4A66;--slate-bg:#F1F5F9;--slate-line:#D9E2EB;color-scheme:light}
+.lp2 .eyebrow{color:var(--amber-t)}
+.lp2 .btn.ghost{border-color:color-mix(in srgb,var(--fg) 28%,transparent);color:var(--fg)}
+.lp2 .btn.ghost:hover{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.lp2 .lp-nav{background:rgba(255,255,255,.92);border-bottom-color:var(--line)}
+.lp2 .lp-nav nav a{color:var(--muted)}
+.lp2 .lp-nav nav a:hover{color:var(--fg)}
+.lp2 .lp-nav nav a.btn{color:#fff}
+.lp2 .lp-nav nav a.nav-ebooks{color:var(--amber-t);border-color:color-mix(in srgb,var(--amber) 70%,transparent)}
+.lp2 .lp-nav nav a.nav-ebooks:hover{color:#1a1200;background:var(--amber)}
+.lp2 .lp-burger span{background:var(--fg)}
+.lp2 .lp-menu{box-shadow:0 18px 30px rgba(42,28,20,.12)}
+
+/* hero claro e quente; o celular segue com a cara do restaurante */
+.lp2 .lp-hero .bg{display:none}
+.lp2 .lp-hero::after{background:radial-gradient(760px 460px at 82% 30%,rgba(249,168,37,.28),transparent 62%),radial-gradient(620px 420px at 10% 0%,rgba(232,93,58,.12),transparent 60%),linear-gradient(180deg,#FFF3E8 0%,#FFFFFF 100%)}
+.lp2 .lp-hero .hero-adv a{color:var(--amber-t)}
+.lp2 .phone{box-shadow:0 30px 70px rgba(42,28,20,.28),0 0 0 1px #2a2a2a}
+.lp2 .lp-proof{background:#fff}
+
+/* duas frentes */
+.lp2 .door{background:linear-gradient(150deg,#FFE5D8 0%,#FFFFFF 62%);border-color:var(--line);box-shadow:0 10px 30px rgba(42,28,20,.06)}
+.lp2 .door.alt{background:linear-gradient(150deg,#FFF0C7 0%,#FFFFFF 62%)}
+.lp2 .door .tag{color:#A3361A;background:#FFD9CB}
+.lp2 .door.alt .tag{color:var(--amber-t);background:#FFE9B0}
+.lp2 .door .go{color:var(--neon-d)}
+.lp2 .door.alt .go{color:var(--amber-t)}
+.lp2 .door .covers img{box-shadow:0 12px 24px rgba(42,28,20,.22);border-color:#fff}
+
+.lp2 .lp-model .flow .who{color:var(--amber-t)}
+.lp2 .lp-model .flow li:last-child{border-color:color-mix(in srgb,var(--neon) 55%,var(--line))}
+.lp2 .comanda{box-shadow:0 24px 50px rgba(42,28,20,.18)}
+.lp2 .promessas li{border-color:#BFE3CB;background:var(--ok-bg);color:var(--ok)}
+.lp2 .promessas li::before{content:"✓ ";font-weight:700}
+.lp2 .feats .card{background:#fff}
+.lp2 .case .qr{border:1px solid var(--line);box-shadow:0 10px 30px rgba(42,28,20,.08)}
+.lp2 .stat b{color:var(--neon-d)}
+.lp2 .lp-hero .stat:first-child b,.lp2 .lp-hero .stat:nth-child(2) b{color:var(--ok)}
+
+/* anunciantes: azul-ardósia, tom de confiança para decisão B2B */
+.lp2 section.lp-ads{background:var(--slate-bg);border-color:var(--slate-line)}
+.lp2 .lp-ads .eyebrow{color:var(--slate)}
+.lp2 .lp-ads .feats .card,.lp2 .ap{background:#fff;border-color:var(--slate-line)}
+.lp2 .ap.on{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 14px 34px rgba(47,74,102,.12)}
+.lp2 .ap-v{color:var(--fg)}
+.lp2 .ap-eco{font-size:13px;font-weight:700;color:var(--ok)}
+.lp2 .slot-list li{border-left-color:var(--slate)}
+.lp2 .ae-card{border:1px solid var(--slate-line);box-shadow:0 14px 34px rgba(47,74,102,.1)}
+.lp2 .lp-ads .fine-left{color:var(--slate)}
+
+/* e-books */
+.lp2 .lp-ebooks{background:radial-gradient(900px 420px at 50% 0%,rgba(249,168,37,.16),transparent 70%),#fff}
+.lp2 .manual{background:linear-gradient(135deg,#FFE5D8,#FFFFFF 62%);border-color:var(--line);box-shadow:0 16px 40px rgba(42,28,20,.08)}
+.lp2 .book{background:#fff}
+.lp2 .chips button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+
+/* fechamento em laranja sólido: a cor da ação */
+.lp2 .lp-final .bg{display:none}
+.lp2 .lp-final::after{background:linear-gradient(135deg,#C9441F 0%,#E85D3A 100%)}
+.lp2 .lp-final h2,.lp2 .lp-final .lead{color:#fff}
+.lp2 .lp-final em{color:#FFE08A}
+.lp2 .lp-final .btn{background:#fff;color:#A3361A;box-shadow:none;animation:none}
+.lp2 .lp-final .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.lp2 .lp-final .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.lp2 .lp-foot{background:#fff}
