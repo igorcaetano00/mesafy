@@ -19,7 +19,7 @@ function Anuncio({ pecas, slug, formato }) {
   const p = pecas[i]
   return (
     <aside className={'mad mad-' + formato} aria-label="Publicidade">
-      <span className="mad-l">Publicidade</span>
+      <span className="mad-l">Publicidade FOODPORN · o restaurante não é responsável por este anúncio</span>
       <a className="mad-b" href={p.href || linkAnuncie(slug)} target="_blank" rel="noopener sponsored">
         <b>{p.titulo}</b><span>{p.texto}</span><em>{p.cta}</em>
       </a>

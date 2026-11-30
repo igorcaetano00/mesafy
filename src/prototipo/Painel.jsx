@@ -70,6 +70,7 @@ function Inicio() {
           <div className="row-btns"><Link className="sbtn" to="/prototipo/cardapio">Ver cardápio</Link><Link className="sbtn" to="/prototipo/painel/qr">Baixar QR Code</Link></div>
         </div>
       </div>
+      <div className="pc lembrete-pn" role="note"><h2>Lembrete sobre os anúncios</h2><p>Os anúncios do seu cardápio são vendidos e geridos pela FOODPORN. Você não é responsável por eles e não recebe pagamento por eles: em troca, usa o cardápio digital sem custo. Se aparecer um concorrente direto, peça o bloqueio em Solicitações.</p></div>
       <div className="pc notice"><h2>Aviso da plataforma</h2><p>Agora você define as taxas de entrega por bairro em Operação. Bairros sem taxa aparecem para o cliente como "a confirmar".</p></div>
 
       <div className="pc-row mt"><h2 className="sec">Desempenho</h2><span className="pill demo">Números de demonstração</span></div>

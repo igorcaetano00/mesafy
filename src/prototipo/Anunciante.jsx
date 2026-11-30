@@ -32,6 +32,13 @@ export default function Anunciante() {
       </aside>
       <main className="pn-main">
         <div className="pn-head" id="campanha"><h1>Campanha de demonstração</h1><p><span className="pill ok">Ativa</span> Banner entre categorias, carrossel com 2 peças · Jhonny's Garage, São Domingos do Norte (ES)</p></div>
+        <div className="pc lembrete-pn slate" role="note"><h2>Como sua campanha é exibida</h2>
+          <ul>
+            <li>O espaço é rotativo: sua peça divide a posição com outros anunciantes e fica de 5 a 10 segundos na tela antes de trocar.</li>
+            <li>O anúncio aparece somente nos cardápios contratados, para o público de cada restaurante e da cidade dele.</li>
+            <li>O contrato é com a FOODPORN. O restaurante não responde pelo anúncio nem recebe por ele.</li>
+          </ul>
+        </div>
         <div className="kpis">
           <div className="kpi"><span>Visualizações</span><b>{imp.toLocaleString('pt-BR')}</b><small>{vivoImp > 0 ? `${vivoImp} deste navegador` : 'últimos 14 dias'}</small></div>
           <div className="kpi"><span>Cliques</span><b>{clk.toLocaleString('pt-BR')}</b><small>{vivoClk > 0 ? `${vivoClk} deste navegador` : 'cliques válidos'}</small></div>

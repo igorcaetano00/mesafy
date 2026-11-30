@@ -213,6 +213,10 @@ export default function Home() {
               <li>Sem taxa por pedido</li>
               <li>Bloqueio de anúncios de concorrentes</li>
             </ul>
+            <div className="lembrete" role="note">
+              <b>Importante sobre os anúncios</b>
+              <span>A publicidade exibida no cardápio é vendida e gerida pela FOODPORN. O restaurante não é responsável pelos anúncios e não recebe pagamento por eles: em troca, usa o cardápio digital sem custo.</span>
+            </div>
             <ul>
               <li><span className="dot">1</span><div><b>Chame no WhatsApp</b><span>Mande o cardápio atual em PDF ou foto. A gente monta tudo, com a sua identidade.</span></div></li>
               <li><span className="dot">2</span><div><b>Receba o QR Code</b><span>Com arte pronta para placa, display de mesa e adesivo. Imprima e cole.</span></div></li>
@@ -316,6 +320,14 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="lembrete slate" role="note">
+            <b>Como sua marca é exibida</b>
+            <ul>
+              <li>O espaço é rotativo: sua peça divide a posição com outros anunciantes e fica de 5 a 10 segundos na tela antes de trocar.</li>
+              <li>O anúncio aparece somente nos cardápios dos restaurantes contratados, para quem acessa aquele restaurante. O alcance é o público do restaurante e da cidade dele.</li>
+              <li>A contratação é feita com a FOODPORN, não com o restaurante. O restaurante não responde pelo anúncio nem recebe por ele.</li>
+            </ul>
+          </div>
           <p className="ap-fine">Valores por cardápio. Mais restaurantes, mais exposição: a proposta soma os cardápios escolhidos. Pagamento combinado direto com a FOODPORN; a campanha entra no ar depois da aprovação da peça.</p>
         </div>
 
@@ -377,12 +389,14 @@ export default function Home() {
         <div style={{ marginTop: 20 }}>
           <details><summary>É grátis mesmo? Qual é a pegadinha?</summary><p>É grátis. O restaurante não paga mensalidade nem comissão. A plataforma se sustenta com anúncios discretos dentro do cardápio, sempre identificados como publicidade.</p></details>
           <details><summary>O restaurante recebe parte da publicidade?</summary><p>Não. Em troca, o restaurante recebe a tecnologia sem custo. Toda a receita de anúncios fica com a plataforma, que banca servidores, montagem de cardápios e suporte.</p></details>
+          <details><summary>O restaurante é responsável pelos anúncios?</summary><p>Não. Os anúncios são vendidos, aprovados e geridos pela FOODPORN. O restaurante não escolhe, não responde e não recebe pelos anunciantes, e o cardápio identifica cada anúncio como publicidade da plataforma.</p></details>
           <details><summary>Um concorrente pode anunciar no meu cardápio?</summary><p>Todo anúncio passa por aprovação. Conflitos de interesse são avaliados caso a caso, e você pode pedir o bloqueio de concorrentes diretos.</p></details>
           <details><summary>Os anúncios atrapalham o pedido?</summary><p>Não. Nada de pop-up, tela cheia ou som. Os banners ficam entre as categorias e nunca entre o produto e o botão de pedir.</p></details>
           <details><summary>Meus clientes vão receber propaganda no WhatsApp ou no e-mail?</summary><p>Não. Os dados dos clientes não são vendidos nem repassados para anunciantes. O anunciante vê apenas números agregados de visualizações e cliques.</p></details>
           <details><summary>Preciso de WhatsApp Business ou número novo?</summary><p>Não. Funciona com o WhatsApp que você já usa. O pedido chega como uma mensagem organizada.</p></details>
           <details><summary>Quem monta o cardápio?</summary><p>A gente. Você manda o cardápio atual em PDF ou foto e recebe o link e o QR Code prontos. Preços e disponibilidade você muda sozinho no painel.</p></details>
           <details><summary>Como anunciante, quanto custa?</summary><p>R$ 149,99 por mês, por cardápio. Nos planos de 3, 6 e 12 meses o desconto é de 10%, 25% e 40%: o anual sai por R$ 89,99 por mês. O espaço é rotativo, com cada marca de 5 a 10 segundos na tela.</p></details>
+          <details><summary>Onde meu anúncio aparece?</summary><p>Somente nos cardápios dos restaurantes que você contratar, para quem acessa aquele restaurante: o público é o do restaurante e da cidade dele. No mesmo espaço, sua peça é exibida em rotação com outros anunciantes.</p></details>
           <details><summary>Quem está por trás da FOODPORN?</summary><p>Igor Caetano, profissional de marketing e negócios do Espírito Santo, especializado em comida. O atendimento é feito por ele, no WhatsApp.</p></details>
         </div>
         <div className="maker">

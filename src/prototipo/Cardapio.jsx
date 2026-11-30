@@ -47,7 +47,7 @@ export function AdSlot({ pecas, formato = 'sec' }) {
   }, [atual.id])
   return (
     <aside className={'ad ad-' + formato} aria-label="Publicidade">
-      <span className="ad-label">Publicidade</span>
+      <span className="ad-label">Publicidade FOODPORN · o restaurante não é responsável por este anúncio</span>
       <a ref={ref} className={'ad-ban ' + atual.estilo} href="/#anunciantes" target="_blank" rel="noopener sponsored" onClick={() => registrarClique(atual.id)}>
         <b>{atual.titulo}</b><span>{atual.texto}</span><em>{atual.cta}</em>
       </a>

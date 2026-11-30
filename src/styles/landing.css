@@ -407,3 +407,9 @@
 .lp2 .lp-final .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .lp2 .lp-final .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .lp2 .lp-foot{background:#fff}
+/* lembretes de responsabilidade */
+.lp2 .lembrete{display:grid;gap:4px;margin-top:16px;padding:12px 14px;border-radius:10px;background:#FFF8E6;border:1px solid #F3DDA6;border-left:4px solid var(--amber);font-size:14px;max-width:60ch}
+.lp2 .lembrete b{font-size:14.5px}
+.lp2 .lembrete span,.lp2 .lembrete li{color:var(--muted)}
+.lp2 .lembrete ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
+.lp2 .lembrete.slate{background:#fff;border-color:var(--slate-line);border-left-color:var(--slate);max-width:none;margin:16px 0 0}

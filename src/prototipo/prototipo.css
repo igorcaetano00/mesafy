@@ -408,3 +408,8 @@
 .hub .hdoor{background:#fff;box-shadow:0 10px 28px rgba(42,28,20,.06)}
 .hub .hub-tour{background:#FFF6EE}
 .hub .hub-logo{color:var(--fg)}
+.ad-label{line-height:1.3}
+.lembrete-pn{background:#FFF8E6;border-color:#F3DDA6;border-left:4px solid #F9A825}
+.lembrete-pn p{margin:0;color:var(--soft)}
+.lembrete-pn.slate{background:#F1F5F9;border-color:#D9E2EB;border-left-color:#2F4A66}
+.lembrete-pn ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--soft);font-size:14.5px}
