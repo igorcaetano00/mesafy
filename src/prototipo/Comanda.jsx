@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { RESTAURANTE as R } from './data'
-import { useStore, set, get, linha, fmt } from './store'
+import { RESTAURANTE as RBASE } from './data'
+import { useStore, set, get, linha, fmt, useRest } from './store'
 
 const MOD = { mesa: 'Consumo no local', retirada: 'Retirada no balcão', delivery: 'Delivery' }
 const soDig = (s) => (s || '').replace(/\D/g, '')
@@ -11,7 +11,7 @@ function Topo({ titulo, voltar }) {
   return (
     <header className="ck-top">
       <Link to={voltar} className="ck-back" aria-label="Voltar">‹</Link>
-      <div><b>{titulo}</b><span>{R.nome}</span></div>
+      <div><b>{titulo}</b><span>{RBASE.nome}</span></div>
     </header>
   )
 }
@@ -83,11 +83,12 @@ function Identificacao({ onOk }) {
 }
 
 export function Pedido() {
+  const R = useRest()
   const overrides = useStore(s => s.produtos)
   const carrinho = useStore(s => s.carrinho)
   const sessao = useStore(s => s.sessao)
   const nav = useNavigate()
-  const [mod, setMod] = useState('mesa')
+  const [mod, setMod] = useState(R.modalidades[0] || 'mesa')
   const [mesa, setMesa] = useState('')
   const [horario, setHorario] = useState('Assim que possível')
   const [end, setEnd] = useState({ cep: '', rua: '', numero: '', compl: '', bairro: '', cidade: R.cidade, ref: '' })
@@ -124,6 +125,8 @@ export function Pedido() {
     // Validação "no servidor": tudo recalculado a partir do cardápio atual
     const atuais = carrinho.map(l => linha(l, get().produtos)).filter(Boolean)
     if (!atuais.length) return setErro('Seu pedido está vazio.')
+    if (!R.aberto) return setErro('O restaurante fechou agora. Tente mais tarde.')
+    if (!R.modalidades.includes(mod)) return setErro('Escolha uma forma de receber disponível.')
     if (atuais.some(l => !l.item.disponivel)) return setErro('Algum item ficou indisponível. Remova-o para continuar.')
     if (mod === 'mesa' && !mesa.trim()) return setErro('Informe o número da mesa.')
     if (mod === 'delivery') {
@@ -157,7 +160,7 @@ export function Pedido() {
       <Topo titulo="Seu pedido" voltar="/prototipo/cardapio" />
       <div className="ck-body">
         <section className="comanda-p" aria-label="Itens do pedido">
-          <div className="cp-head"><b>Comanda</b><span>{R.nome}</span></div>
+          <div className="cp-head"><b>Comanda</b><span>{RBASE.nome}</span></div>
           <ul>
             {linhas.map(l => (
               <li key={l.uid} className={l.item.disponivel ? '' : 'indisp'}>
@@ -182,7 +185,8 @@ export function Pedido() {
               <div className="seg">
                 {R.modalidades.map(m => <button type="button" key={m} className={mod === m ? 'on' : ''} aria-pressed={mod === m} onClick={() => setMod(m)}>{MOD[m]}</button>)}
               </div>
-              {mod === 'mesa' && <label className="fld"><span>Número da mesa</span><input inputMode="numeric" value={mesa} onChange={e => setMesa(e.target.value.slice(0, 6))} placeholder="Ex.: 08" /></label>}
+              {R.modalidades.length === 0 && <p className="err">O restaurante não está recebendo pedidos pelo cardápio agora.</p>}
+              {mod === 'mesa' && <label className="fld"><span>{R.mesas === 'numeradas' ? 'Número da mesa' : 'Mesa ou comanda'}</span><input inputMode="numeric" value={mesa} onChange={e => setMesa(e.target.value.slice(0, 6))} placeholder="Ex.: 08" /></label>}
               {mod === 'retirada' && (
                 <label className="fld"><span>Horário de retirada</span>
                   <select value={horario} onChange={e => setHorario(e.target.value)}>{['Assim que possível', '19h00', '19h30', '20h00', '20h30', '21h00'].map(h => <option key={h}>{h}</option>)}</select>

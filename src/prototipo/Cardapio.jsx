@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { RESTAURANTE as R, ANUNCIOS } from './data'
-import { useStore, set, get, categoriasAtuais, precoAtual, fmt, uid, linha } from './store'
+import { ANUNCIOS } from './data'
+import { useStore, set, get, categoriasAtuais, precoAtual, fmt, uid, linha, useRest } from './store'
 
 // ===== Espaço publicitário com medição de impressão visível =====
 // Regra: 50% do banner na tela por 1 segundo contínuo, aba ativa, uma por peça a cada 30 min na sessão.
@@ -31,7 +31,7 @@ export function AdSlot({ pecas, formato = 'sec' }) {
   const atual = pecas[i % pecas.length]
   useEffect(() => {
     if (pecas.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setI(x => x + 1), 6000)
+    const t = setInterval(() => setI(x => x + 1), 8000)
     return () => clearInterval(t)
   }, [pecas.length])
   useEffect(() => {
@@ -61,7 +61,7 @@ export function AdSlot({ pecas, formato = 'sec' }) {
 }
 
 // ===== Folha do produto: variações, adicionais, observação e quantidade =====
-function FolhaProduto({ item, onClose }) {
+function FolhaProduto({ item, onClose, fechado }) {
   const [variacao, setVariacao] = useState(item.variacao?.opcoes[0]?.id || null)
   const [ads, setAds] = useState([])
   const [obs, setObs] = useState('')
@@ -112,7 +112,7 @@ function FolhaProduto({ item, onClose }) {
             <output>{qtd}</output>
             <button type="button" onClick={() => setQtd(q => Math.min(99, q + 1))} aria-label="Aumentar">+</button>
           </div>
-          <button type="button" className="add" onClick={adicionar}>Adicionar {fmt(l.total)}</button>
+          <button type="button" className="add" onClick={adicionar} disabled={fechado}>{fechado ? 'Fechado agora' : 'Adicionar ' + fmt(l.total)}</button>
         </div>
       </div>
     </div>
@@ -120,6 +120,7 @@ function FolhaProduto({ item, onClose }) {
 }
 
 export default function Cardapio() {
+  const R = useRest()
   const overrides = useStore(s => s.produtos)
   const carrinho = useStore(s => s.carrinho)
   const cats = useMemo(() => categoriasAtuais(overrides), [overrides])
@@ -157,18 +158,20 @@ export default function Cardapio() {
           <div>
             <h1>{R.nome}</h1>
             <p>{R.subtitulo} · {R.cidade}, {R.uf}</p>
-            <span className="mn-open"><i />Aberto até {R.fechaAs}</span>
+            {R.aberto ? <span className="mn-open"><i />{R.fechaAs ? `Aberto até ${R.fechaAs}` : 'Aberto agora'}</span> : <span className="mn-open off"><i />Fechado agora</span>}
           </div>
         </div>
       </header>
 
+      {!R.aberto && <div className="mn-closed" role="status">Estamos fechados agora. Você pode ver o cardápio, mas não enviar pedidos.</div>}
       <div className="mn-body">
         <details className="mn-info">
           <summary>Horários, endereço e contato</summary>
           <dl>
             <div><dt>Funcionamento</dt><dd>{R.horario}</dd></div>
             <div><dt>Endereço</dt><dd>{R.endereco}, {R.cidade}</dd></div>
-            <div><dt>Pedidos</dt><dd>Mesa, retirada e delivery</dd></div>
+            <div><dt>Pedidos</dt><dd>{R.modalidades.map(m => ({ mesa: 'Consumo no local', retirada: 'Retirada', delivery: 'Delivery' })[m]).join(', ') || 'Somente consulta'}</dd></div>
+            <div><dt>WhatsApp</dt><dd>{R.whatsappExibicao}</dd></div>
           </dl>
         </details>
 
@@ -230,13 +233,13 @@ export default function Cardapio() {
         </footer>
       </div>
 
-      {qtd > 0 && (
+      {qtd > 0 && R.aberto && (
         <button type="button" className="mn-cart" onClick={() => nav('/prototipo/cardapio/pedido')}>
           <span>Ver pedido ({qtd})</span><b>{fmt(total)}</b>
         </button>
       )}
       {toast && <div className="toast" role="status">{toast}</div>}
-      {aberto && <FolhaProduto item={aberto} onClose={fecharFolha} />}
+      {aberto && <FolhaProduto item={aberto} onClose={fecharFolha} fechado={!R.aberto} />}
     </div>
   )
 }

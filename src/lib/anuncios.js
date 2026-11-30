@@ -11,3 +11,5 @@ export const ANUNCIOS = {
 }
 // Link comercial com o restaurante de origem identificado
 export const linkAnuncie = (slug) => `https://foodporn.com.br/?origem=${encodeURIComponent(slug)}#anunciantes`
+// Tempo de cada marca no espaço rotativo (regra comercial: de 5 a 10 segundos)
+export const ROTACAO_MS = 8000

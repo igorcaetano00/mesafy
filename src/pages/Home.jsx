@@ -12,6 +12,20 @@ const HM = 'https://hotmart.com/pt-br/marketplace/produtos/'
 const MSG_RESTAURANTE = 'Olá Igor! Tenho um restaurante e quero o cardápio digital gratuito da FOODPORN.\n\nNome do estabelecimento:\nCidade:\nTipo (bar, restaurante, hamburgueria...):'
 const MSG_ANUNCIANTE = 'Olá Igor! Quero anunciar nos cardápios da FOODPORN.\n\nEmpresa:\nSegmento:\nCidades ou bairros de interesse:'
 
+// ===== Planos de anúncio: preço por cardápio (restaurante), espaço rotativo =====
+const AD_MENSAL = 149.99
+const AD_PLANOS = [
+  { id: 'mensal', nome: 'Mensal', meses: 1, desc: 0 },
+  { id: 'trimestral', nome: 'Trimestral', meses: 3, desc: 0.10 },
+  { id: 'semestral', nome: 'Semestral', meses: 6, desc: 0.25 },
+  { id: 'anual', nome: 'Anual', meses: 12, desc: 0.40, destaque: true },
+].map(p => {
+  const mes = Math.floor(AD_MENSAL * (1 - p.desc) * 100) / 100
+  return { ...p, mes, total: Math.round(mes * p.meses * 100) / 100 }
+})
+// Relatório de EXEMPLO (ilustrativo, não é audiência real)
+const EXEMPLO_RELATORIO = { visualizacoes: 3416, cliques: 46, dias: 14 }
+
 // ===== E-books FOODPORN (Hotmart) =====
 const MANUAL = {
   code: 'K105427792U', titulo: 'Manual Completo FOODPORN', sub: 'O guia definitivo do negócio de comida que fatura',
@@ -272,7 +286,7 @@ export default function Home() {
             <ul className="slot-list">
               <li><b>Banner principal</b><span>1200 x 400, no início do cardápio</span></li>
               <li><b>Banner entre categorias</b><span>1200 x 300, no meio da navegação</span></li>
-              <li><b>Carrossel</b><span>Várias peças em rotação no mesmo espaço</span></li>
+              <li><b>Rotação</b><span>Várias marcas no mesmo espaço, cada uma de 5 a 10 segundos na tela</span></li>
               <li><b>Banner quadrado</b><span>600 x 600, no final do cardápio</span></li>
             </ul>
           </div>
@@ -283,6 +297,42 @@ export default function Home() {
           <div className="card"><h3>Visualização que conta de verdade</h3><p>Só registramos quando pelo menos metade do banner fica na tela por um segundo. Cliques repetidos e robôs ficam de fora.</p></div>
           <div className="card"><h3>Relatório da sua campanha</h3><p>Visualizações e cliques por período, no seu painel. Sem números estimados vendidos como audiência.</p></div>
           <div className="card"><h3>Destino do seu jeito</h3><p>WhatsApp, Instagram, site, loja virtual ou landing page.</p></div>
+        </div>
+
+        <div className="ad-planos" id="planos-anuncio">
+          <div className="ap-head">
+            <h3 className="big">Planos de anúncio</h3>
+            <p>Preço por cardápio (restaurante), por mês. O espaço é rotativo: sua marca divide a posição com outros anunciantes e aparece de 5 a 10 segundos por vez, em todas as visitas ao cardápio.</p>
+          </div>
+          <div className="ap-grid">
+            {AD_PLANOS.map(p => (
+              <div key={p.id} className={'ap' + (p.destaque ? ' on' : '')}>
+                {p.destaque && <span className="ap-tag">Maior desconto</span>}
+                <b className="ap-n">{p.nome}</b>
+                <div className="ap-v">{brl(p.mes)}<small> /mês</small></div>
+                <span className="ap-d">{p.desc ? `${Math.round(p.desc * 100)}% off · ${brl(p.total)} no período` : 'Sem fidelidade'}</span>
+                <a className={'btn' + (p.destaque ? ' glow' : ' ghost')} href={zap(`Olá Igor! Quero anunciar no plano ${p.nome} (${brl(p.mes)}/mês por cardápio).\n\nEmpresa:\nSegmento:\nRestaurantes ou cidades de interesse:`)} target="_blank" rel="noopener">Quero o {p.nome.toLowerCase()}</a>
+              </div>
+            ))}
+          </div>
+          <p className="ap-fine">Valores por cardápio. Mais restaurantes, mais exposição: a proposta soma os cardápios escolhidos. Pagamento combinado direto com a FOODPORN; a campanha entra no ar depois da aprovação da peça.</p>
+        </div>
+
+        <div className="ad-exemplo">
+          <div>
+            <h3 className="big">Como é o relatório da sua campanha</h3>
+            <p>Você acompanha visualizações e cliques no seu painel, por dia e por restaurante. Veja um exemplo:</p>
+            <a className="btn ghost" href="/prototipo/anunciante">Abrir o painel de exemplo</a>
+          </div>
+          <div className="ae-card" aria-label="Exemplo ilustrativo de relatório">
+            <span className="ae-tag">Exemplo ilustrativo, não é audiência real</span>
+            <div className="ae-kpis">
+              <div><span>Visualizações</span><b>{EXEMPLO_RELATORIO.visualizacoes.toLocaleString('pt-BR')}</b></div>
+              <div><span>Cliques</span><b>{EXEMPLO_RELATORIO.cliques}</b></div>
+              <div><span>Taxa de clique</span><b>{((EXEMPLO_RELATORIO.cliques / EXEMPLO_RELATORIO.visualizacoes) * 100).toFixed(1).replace('.', ',')}%</b></div>
+            </div>
+            <small>Período de {EXEMPLO_RELATORIO.dias} dias em 1 restaurante. Uma visualização conta quando metade do banner fica 1 segundo na tela.</small>
+          </div>
         </div>
       </div></section>
 
@@ -331,7 +381,7 @@ export default function Home() {
           <details><summary>Meus clientes vão receber propaganda no WhatsApp ou no e-mail?</summary><p>Não. Os dados dos clientes não são vendidos nem repassados para anunciantes. O anunciante vê apenas números agregados de visualizações e cliques.</p></details>
           <details><summary>Preciso de WhatsApp Business ou número novo?</summary><p>Não. Funciona com o WhatsApp que você já usa. O pedido chega como uma mensagem organizada.</p></details>
           <details><summary>Quem monta o cardápio?</summary><p>A gente. Você manda o cardápio atual em PDF ou foto e recebe o link e o QR Code prontos. Preços e disponibilidade você muda sozinho no painel.</p></details>
-          <details><summary>Como anunciante, quanto custa?</summary><p>Depende da região, do número de restaurantes, do formato e do período. Chame no WhatsApp e montamos uma proposta para o seu objetivo.</p></details>
+          <details><summary>Como anunciante, quanto custa?</summary><p>R$ 149,99 por mês, por cardápio. Nos planos de 3, 6 e 12 meses o desconto é de 10%, 25% e 40%: o anual sai por R$ 89,99 por mês. O espaço é rotativo, com cada marca de 5 a 10 segundos na tela.</p></details>
           <details><summary>Quem está por trás da FOODPORN?</summary><p>Igor Caetano, profissional de marketing e negócios do Espírito Santo, especializado em comida. O atendimento é feito por ele, no WhatsApp.</p></details>
         </div>
         <div className="maker">

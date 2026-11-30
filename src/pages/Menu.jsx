@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { supabase, carregarCardapio, fmt, ls, soDigitos } from '../lib/supabase'
-import { ANUNCIOS, linkAnuncie } from '../lib/anuncios'
+import { ANUNCIOS, ROTACAO_MS, linkAnuncie } from '../lib/anuncios'
 
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, '-')
@@ -13,7 +13,7 @@ function Anuncio({ pecas, slug, formato }) {
   const [i, setI] = useState(0)
   useEffect(() => {
     if (pecas.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setI(x => (x + 1) % pecas.length), 7000)
+    const t = setInterval(() => setI(x => (x + 1) % pecas.length), ROTACAO_MS)
     return () => clearInterval(t)
   }, [pecas.length])
   const p = pecas[i]
