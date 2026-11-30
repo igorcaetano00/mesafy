@@ -1,11 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { supabase, carregarCardapio, fmt, ls, soDigitos } from '../lib/supabase'
+import { ANUNCIOS, linkAnuncie } from '../lib/anuncios'
 
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, '-')
 
 function Preco({ v }) { return <div className="p"><i>R$</i>{Number(v).toFixed(2).replace('.', ',')}</div> }
+
+// Espaço publicitário: sempre identificado, sem pop-up, nunca entre o produto e o botão
+function Anuncio({ pecas, slug, formato }) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (pecas.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI(x => (x + 1) % pecas.length), 7000)
+    return () => clearInterval(t)
+  }, [pecas.length])
+  const p = pecas[i]
+  return (
+    <aside className={'mad mad-' + formato} aria-label="Publicidade">
+      <span className="mad-l">Publicidade</span>
+      <a className="mad-b" href={p.href || linkAnuncie(slug)} target="_blank" rel="noopener sponsored">
+        <b>{p.titulo}</b><span>{p.texto}</span><em>{p.cta}</em>
+      </a>
+      {pecas.length > 1 && (
+        <div className="mad-dots">{pecas.map((x, n) => <button key={x.id} type="button" aria-label={'Anúncio ' + (n + 1)} aria-pressed={n === i} onClick={() => setI(n)} />)}</div>
+      )}
+    </aside>
+  )
+}
 
 function Qtd({ q, onChange, nome }) {
   return (
@@ -93,10 +116,12 @@ export default function Menu({ slug: slugProp }) {
 
       <main className={'menu' + (count ? ' has-cart' : '')}><div className="wrap">
         {cats.length === 0 && <p className="muted" style={{ textAlign: 'center', padding: 40 }}>Nada com esse nome por aqui. Tenta outro ingrediente.</p>}
-        {cats.map(c => {
+        {!t && cats.length > 0 && <Anuncio pecas={ANUNCIOS.topo} slug={slug} formato="topo" />}
+        {cats.map((c, n) => {
           const w = c.nome.split(' '); const last = w.length > 1 ? w.pop() : null
           return (
-            <section className="cat" id={slugify(c.nome)} key={c.id}>
+            <div key={c.id}>
+            <section className="cat" id={slugify(c.nome)}>
               <div className={'sec-head' + (c.imagem_url && !t ? '' : ' plain')}>
                 {c.imagem_url && !t && <img src={c.imagem_url} alt="" loading="lazy" />}
                 <div className="t"><h2>{w.join(' ')} {last && <em>{last}</em>}</h2>{c.subtitulo && <p>{c.subtitulo}</p>}</div>
@@ -115,8 +140,11 @@ export default function Menu({ slug: slugProp }) {
                 })}
               </div>
             </section>
+            {!t && n === 1 && cats.length > 2 && <Anuncio pecas={ANUNCIOS.meio} slug={slug} formato="meio" />}
+            </div>
           )
         })}
+        {!t && cats.length > 0 && <Anuncio pecas={ANUNCIOS.final} slug={slug} formato="final" />}
       </div></main>
 
       <footer className="menu"><div className="wrap">

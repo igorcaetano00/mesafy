@@ -179,3 +179,16 @@ footer.menu small{color:var(--muted);font-size:13px;line-height:1.5}
 .center h1{font-family:var(--display);font-size:48px;margin:0;line-height:.9}
 .center h1 em{font-style:normal;color:var(--neon)}
 .powered a{color:inherit}
+
+/* ===== Espaços publicitários do cardápio ===== */
+.mad{margin:18px 0 26px}
+.mad-l{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.mad-b{display:grid;gap:3px;text-decoration:none;color:var(--fg);border-radius:8px;padding:16px 18px;min-height:92px;align-content:center;background:linear-gradient(120deg,var(--bg2),var(--panel));border:1px dashed color-mix(in srgb,var(--neon) 55%,transparent)}
+.mad-topo .mad-b{min-height:118px}
+.mad-b b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em;line-height:1}
+.mad-b span{font-size:14px;color:var(--muted);max-width:44ch}
+.mad-b em{font-style:normal;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--neon);margin-top:6px}
+.mad-b:hover{border-style:solid}
+.mad-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.mad-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.mad-dots button[aria-pressed="true"]{background:var(--muted)}
