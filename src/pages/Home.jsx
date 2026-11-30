@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import QRCode from 'qrcode'
 import '../styles/landing.css'
 
@@ -75,7 +75,15 @@ function Comanda() {
 
 export default function Home() {
   const [tema, setTema] = useState('Todos')
+  const [menu, setMenu] = useState(false)
+  const { hash } = useLocation()
   const qr = useRef()
+  // Links com #secao (ex.: vindos do banner do cardápio) rolam até a seção depois da renderização
+  useEffect(() => {
+    if (!hash) return
+    const t = setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(), 60)
+    return () => clearTimeout(t)
+  }, [hash])
   useEffect(() => {
     document.title = 'FOODPORN Menu | Cardápio digital gratuito com pedido no WhatsApp'
     if (qr.current) QRCode.toCanvas(qr.current, window.location.origin + DEMO, { width: 150, margin: 1, color: { dark: '#141111', light: '#ffffff' } })
@@ -86,13 +94,24 @@ export default function Home() {
     <div className="lp lp2">
       <header className="lp-nav"><div className="wrap">
         <a className="lp-logo" href="#topo" aria-label="FOODPORN"><img src="/fp/logo.webp" alt="" width="34" height="34" /><span>FOODPORN</span></a>
-        <nav>
+        <nav aria-label="Principal">
           <a href="#restaurantes" className="hide">Restaurantes</a>
           <a href="#anunciantes" className="hide">Anunciantes</a>
-          <a href="#ebooks" className="nav-ebooks"><BookIcon />E-books</a>
+          <Link to="/prototipo" className="hide">Demonstração</Link>
+          <a href="#ebooks" className="nav-ebooks hide"><BookIcon />E-books</a>
           <Link to="/login" className="hide">Entrar</Link>
-          <a className="btn" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero grátis</a>
+          <a className="btn" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Cadastrar restaurante</a>
+          <button type="button" className="lp-burger" aria-expanded={menu} aria-controls="lp-menu" aria-label="Abrir menu" onClick={() => setMenu(m => !m)}><span /><span /><span /></button>
         </nav>
+        {menu && (
+          <div className="lp-menu" id="lp-menu" onClick={() => setMenu(false)}>
+            <a href="#restaurantes">Para restaurantes</a>
+            <a href="#anunciantes">Para anunciantes</a>
+            <Link to="/prototipo">Ver demonstração</Link>
+            <a href="#ebooks">E-books</a>
+            <Link to="/login">Entrar no painel</Link>
+          </div>
+        )}
       </div></header>
 
       <section className="lp-hero" id="topo"><div className="bg" /><div className="wrap">
@@ -101,9 +120,10 @@ export default function Home() {
           <h1>Cardápio digital com pedido no WhatsApp. De graça, de verdade.</h1>
           <p className="lead">Seu cardápio digital, seus pedidos organizados e sua operação mais moderna. Sem mensalidade, sem comissão por pedido, sem pegadinha.</p>
           <div className="ctas">
-            <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero meu cardápio grátis</a>
-            <a className="btn big ghost" href="#anunciantes">Quero anunciar</a>
+            <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Cadastrar meu restaurante</a>
+            <Link className="btn big ghost" to="/prototipo">Ver demonstração</Link>
           </div>
+          <p className="hero-adv">É anunciante? <a href="#anunciantes">Veja os espaços no cardápio</a></p>
           <div className="stats">
             <div className="stat"><b>R$ 0</b><span>de mensalidade</span></div>
             <div className="stat"><b>0%</b><span>de comissão</span></div>
@@ -173,6 +193,12 @@ export default function Home() {
             <div className="eyebrow">Para restaurantes</div>
             <h2>O pedido chega <em>pronto</em>, como uma comanda.</h2>
             <p className="lead">Nada de pedido anotado errado. O cliente escolhe, informa mesa ou endereço, e o seu WhatsApp recebe tudo organizado, com número, itens, observações e total.</p>
+            <ul className="promessas">
+              <li>Sem cartão de crédito</li>
+              <li>Sem fidelidade</li>
+              <li>Sem taxa por pedido</li>
+              <li>Bloqueio de anúncios de concorrentes</li>
+            </ul>
             <ul>
               <li><span className="dot">1</span><div><b>Chame no WhatsApp</b><span>Mande o cardápio atual em PDF ou foto. A gente monta tudo, com a sua identidade.</span></div></li>
               <li><span className="dot">2</span><div><b>Receba o QR Code</b><span>Com arte pronta para placa, display de mesa e adesivo. Imprima e cole.</span></div></li>
@@ -322,7 +348,8 @@ export default function Home() {
         <h2>Seu cardápio no ar, <em>sem pagar nada</em>.</h2>
         <p className="lead" style={{ marginInline: 'auto' }}>Mande o cardápio atual pelo WhatsApp e receba o link e o QR Code prontos para imprimir.</p>
         <div className="ctas">
-          <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Quero meu cardápio grátis</a>
+          <a className="btn big glow" href={zap(MSG_RESTAURANTE)} target="_blank" rel="noopener">Cadastrar meu restaurante</a>
+          <Link className="btn big ghost" to="/prototipo">Ver demonstração</Link>
           <a className="btn big ghost" href={zap(MSG_ANUNCIANTE)} target="_blank" rel="noopener">Quero anunciar</a>
         </div>
       </div></section>

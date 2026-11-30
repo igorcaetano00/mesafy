@@ -214,6 +214,7 @@ export default function Cardapio() {
                     <button type="button" className={'it' + (i.disponivel ? '' : ' indisp')} disabled={!i.disponivel} onClick={() => setAberto(i)}>
                       <span className="it-t"><b>{i.nome}</b>{i.desc && <small>{i.desc}</small>}{!i.disponivel && <em>Indisponível no momento</em>}</span>
                       <span className="it-p">{i.promo ? <><s>{fmt(i.preco)}</s>{fmt(i.promo)}</> : fmt(precoAtual(i))}</span>
+                      {i.disponivel && <span className="it-add" aria-hidden="true">+</span>}
                     </button>
                   </li>
                 ))}

@@ -120,7 +120,7 @@ export function Pedido() {
     setBuscando(false)
   }
 
-  const gerar = () => {
+  const enviar = () => {
     // Validação "no servidor": tudo recalculado a partir do cardápio atual
     const atuais = carrinho.map(l => linha(l, get().produtos)).filter(Boolean)
     if (!atuais.length) return setErro('Seu pedido está vazio.')
@@ -140,6 +140,8 @@ export function Pedido() {
       obs: obs.trim(), subtotal, taxa: mod === 'delivery' ? taxa : 0, total, pagamento: pag,
       troco: pag === 'Dinheiro' && troco ? Math.round(Number(troco.replace(',', '.')) * 100) : null,
     }
+    p.status = 'encaminhado'
+    window.open('https://wa.me/?text=' + encodeURIComponent(mensagem(p)), '_blank', 'noopener')
     set(s => ({ seq, pedidos: [p, ...s.pedidos], carrinho: [] }))
     nav('/prototipo/cardapio/pedido/' + p.codigo)
   }
@@ -174,12 +176,7 @@ export function Pedido() {
           <Link className="lnk" to="/prototipo/cardapio">Adicionar mais itens</Link>
         </section>
 
-        {!sessao ? <Identificacao onOk={() => {}} /> : (
-          <>
-            <div className="ck-card">
-              <div className="who-row"><div><b>{sessao.nome}</b><span>{sessao.whatsapp} · {sessao.email}</span></div><Link className="lnk" to="/prototipo/conta">Minha conta</Link></div>
-            </div>
-
+        <>
             <fieldset className="ck-card">
               <legend>Como você quer receber?</legend>
               <div className="seg">
@@ -217,12 +214,21 @@ export function Pedido() {
               <div><span>Subtotal</span><b>{fmt(subtotal)}</b></div>
               {mod === 'delivery' && <div><span>Entrega</span><b>{taxa == null ? 'a confirmar' : fmt(taxa)}</b></div>}
               <div className="tot"><span>Total</span><b>{fmt(total)}{mod === 'delivery' && taxa == null ? ' + entrega' : ''}</b></div>
-              {erro && <p className="err" role="alert">{erro}</p>}
-              <button type="button" className="pbtn big" onClick={gerar}>Gerar pedido</button>
-              <p className="muted small">O pedido só vale depois que você enviar a mensagem no WhatsApp e o restaurante confirmar.</p>
             </div>
-          </>
-        )}
+
+            {sessao ? <div className="ck-card">
+              <div className="who-row"><div><b>{sessao.nome}</b><span>{sessao.whatsapp} · {sessao.email}</span></div><Link className="lnk" to="/prototipo/conta">Minha conta</Link></div>
+            </div> : <Identificacao onOk={() => {}} />}
+
+            {sessao && (
+              <div className="ck-card ck-send">
+                <div className="zap-aviso"><b>Último passo: toque em Enviar no WhatsApp</b><span>O WhatsApp abre com o pedido pronto. O restaurante só recebe depois que você tocar no botão de enviar da conversa.</span></div>
+                {erro && <p className="err" role="alert">{erro}</p>}
+                <button type="button" className="pbtn big zap" onClick={enviar}>Enviar pedido no WhatsApp</button>
+                <p className="muted small">O pedido só vale depois que o restaurante confirmar na conversa.</p>
+              </div>
+            )}
+        </>
       </div>
     </div>
   )
@@ -231,6 +237,7 @@ export function Pedido() {
 export function PedidoGerado() {
   const { codigo } = useParams()
   const p = useStore(s => s.pedidos.find(x => x.codigo === codigo))
+  useEffect(() => { window.scrollTo(0, 0) }, [])
   if (!p) return <div className="ck"><Topo titulo="Pedido" voltar="/prototipo/cardapio" /><div className="ck-empty"><p>Pedido não encontrado neste navegador.</p></div></div>
   const msg = mensagem(p)
   const abrir = () => set(s => ({ pedidos: s.pedidos.map(x => x.codigo === codigo ? { ...x, status: 'encaminhado' } : x) }))
@@ -239,9 +246,9 @@ export function PedidoGerado() {
       <Topo titulo={'Pedido #' + p.codigo} voltar="/prototipo/cardapio" />
       <div className="ck-body">
         <div className="ck-card ok">
-          <h2>Falta um passo: enviar no WhatsApp</h2>
-          <p className="muted">Seu pedido foi gerado. Ele só chega ao restaurante quando você enviar a mensagem abaixo e só vale depois da confirmação dele.</p>
-          <a className="pbtn big zap" href={'https://wa.me/?text=' + encodeURIComponent(msg)} target="_blank" rel="noopener" onClick={abrir}>Enviar pedido no WhatsApp</a>
+          <h2>Pedido #{p.codigo} aberto no WhatsApp</h2>
+          <p className="muted">Confira se você tocou em Enviar na conversa. O restaurante confirma o pedido por lá.</p>
+          <a className="pbtn big zap" href={'https://wa.me/?text=' + encodeURIComponent(msg)} target="_blank" rel="noopener" onClick={abrir}>Abrir o WhatsApp de novo</a>
           <p className="demo-hint">Protótipo: o WhatsApp abre para você escolher um contato. Na versão real, abre direto na conversa do restaurante.</p>
           <p className="muted small">Status: {p.status === 'encaminhado' ? 'encaminhamento iniciado' : 'pedido gerado'}</p>
         </div>

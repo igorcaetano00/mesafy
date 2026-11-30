@@ -192,3 +192,28 @@ footer.menu small{color:var(--muted);font-size:13px;line-height:1.5}
 .mad-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
 .mad-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
 .mad-dots button[aria-pressed="true"]{background:var(--muted)}
+
+/* ===== Ajustes de navegação (reteste) ===== */
+.qb{width:44px;height:44px;font-size:22px}
+.tabs a{padding:12px 14px;min-height:44px;display:inline-flex;align-items:center}
+.mad-dots{gap:0}
+.mad-dots button{width:28px;height:28px;background:radial-gradient(circle,var(--line) 4px,transparent 5px)}
+.mad-dots button[aria-pressed="true"]{background:radial-gradient(circle,var(--muted) 4px,transparent 5px)}
+.dcasa{margin:14px 0 22px}
+.dcasa-b{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 16px;border-radius:8px;background:color-mix(in srgb,var(--neon) 8%,var(--bg2));border:1px solid color-mix(in srgb,var(--neon) 45%,transparent)}
+.dcasa-b b{display:block;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.02em;line-height:1}
+.dcasa-b span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.dcasa-r{display:flex;align-items:center;gap:10px;flex:none}
+.dcasa-r .add{grid-column:auto;grid-row:auto}
+.zap-aviso{display:grid;gap:3px;background:color-mix(in srgb,#25D366 12%,var(--panel));border:1px solid color-mix(in srgb,#25D366 55%,transparent);border-radius:8px;padding:10px 12px}
+.zap-aviso b{font-size:14px}
+.zap-aviso span{font-size:13px;color:var(--muted)}
+@media (max-width:700px){
+  .hero.has-img{min-height:0}
+  .hero.has-img .wrap{padding-top:150px;padding-bottom:18px}
+  .hero p{font-size:15px;margin:6px 0}
+  .hero h1{font-size:clamp(46px,13vw,72px);margin:8px 0 4px}
+}
+.dcasa .p{font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+.dcasa .p i{font-style:normal;font-size:13px;color:var(--muted);font-family:var(--cond);letter-spacing:.08em;margin-right:3px}
+@media (max-width:420px){.dcasa-b{flex-direction:column;align-items:stretch}.dcasa-r{justify-content:space-between}}

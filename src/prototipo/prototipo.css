@@ -330,3 +330,16 @@
 @media (max-width:640px){.pt-faixa .pt-long{display:none}}
 .sbtn.pri:disabled{background:#fff;color:var(--soft);border-color:#d9cfc5}
 .chart .bcol{background:none}
+/* ===== Ajustes de navegação (reteste) ===== */
+.it{align-items:center}
+.it-add{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:22px;font-weight:700;margin-left:2px}
+.mn-tabs a{padding:12px 14px;min-height:44px;display:inline-flex;align-items:center}
+.ad-dots{gap:0}
+.ad-dots button{width:28px;height:28px;background:radial-gradient(circle,var(--line) 4px,transparent 5px)}
+.ad-dots button[aria-selected="true"]{background:radial-gradient(circle,var(--muted) 4px,transparent 5px)}
+.pt-faixa a{padding:8px 0}
+.mn-info summary{padding:10px 0;min-height:44px;display:flex;align-items:center}
+.ck-send{gap:10px}
+.zap-aviso{display:grid;gap:3px;background:color-mix(in srgb,#25D366 12%,var(--bg));border:1px solid color-mix(in srgb,#25D366 55%,transparent);border-radius:10px;padding:10px 12px}
+.zap-aviso b{font-size:14px}
+.zap-aviso span{font-size:13px;color:var(--muted)}

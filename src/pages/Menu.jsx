@@ -24,8 +24,25 @@ function Anuncio({ pecas, slug, formato }) {
         <b>{p.titulo}</b><span>{p.texto}</span><em>{p.cta}</em>
       </a>
       {pecas.length > 1 && (
-        <div className="mad-dots">{pecas.map((x, n) => <button key={x.id} type="button" aria-label={'Anúncio ' + (n + 1)} aria-pressed={n === i} onClick={() => setI(n)} />)}</div>
+        <div className="mad-dots">{pecas.map((x, n) => <button key={x.id} type="button" className="dot" aria-label={'Anúncio ' + (n + 1)} aria-pressed={n === i} onClick={() => setI(n)} />)}</div>
       )}
+    </aside>
+  )
+}
+
+// Sem anunciante no topo, o espaço trabalha para o restaurante: destaque da casa
+function DestaqueCasa({ cats, cart, fechado, onQtd }) {
+  const todos = cats.flatMap(c => c.itens).filter(i => !i.esgotado)
+  const i = todos.find(x => x.destaque) || todos[0]
+  if (!i) return null
+  const qtd = cart[i.id]?.qtd || 0
+  return (
+    <aside className="dcasa" aria-label="Destaque da casa">
+      <span className="mad-l">Destaque da casa</span>
+      <div className="dcasa-b">
+        <div><b>{i.nome}</b>{i.descricao && <span>{i.descricao}</span>}</div>
+        <div className="dcasa-r"><Preco v={i.preco} />{!fechado && <Qtd q={qtd} nome={i.nome} onChange={v => onQtd(i, v)} />}</div>
+      </div>
     </aside>
   )
 }
@@ -116,7 +133,9 @@ export default function Menu({ slug: slugProp }) {
 
       <main className={'menu' + (count ? ' has-cart' : '')}><div className="wrap">
         {cats.length === 0 && <p className="muted" style={{ textAlign: 'center', padding: 40 }}>Nada com esse nome por aqui. Tenta outro ingrediente.</p>}
-        {!t && cats.length > 0 && <Anuncio pecas={ANUNCIOS.topo} slug={slug} formato="topo" />}
+        {!t && cats.length > 0 && (ANUNCIOS.topo.length
+          ? <Anuncio pecas={ANUNCIOS.topo} slug={slug} formato="topo" />
+          : <DestaqueCasa cats={cats} cart={cart} fechado={fechado} onQtd={setQtd} />)}
         {cats.map((c, n) => {
           const w = c.nome.split(' '); const last = w.length > 1 ? w.pop() : null
           return (
@@ -140,11 +159,11 @@ export default function Menu({ slug: slugProp }) {
                 })}
               </div>
             </section>
-            {!t && n === 1 && cats.length > 2 && <Anuncio pecas={ANUNCIOS.meio} slug={slug} formato="meio" />}
+            {!t && n === 1 && cats.length > 2 && ANUNCIOS.meio.length > 0 && <Anuncio pecas={ANUNCIOS.meio} slug={slug} formato="meio" />}
             </div>
           )
         })}
-        {!t && cats.length > 0 && <Anuncio pecas={ANUNCIOS.final} slug={slug} formato="final" />}
+        {!t && cats.length > 0 && ANUNCIOS.final.length > 0 && <Anuncio pecas={ANUNCIOS.final} slug={slug} formato="final" />}
       </div></main>
 
       <footer className="menu"><div className="wrap">
@@ -161,7 +180,7 @@ export default function Menu({ slug: slugProp }) {
           <div className="in"><span><i className="cnt">{count}</i>Ver pedido</span><b>{fmt(total)}</b></div>
         </button>
       )}
-      {open && <Checkout r={r} cart={cart} setQtd={(id, qtd) => setQtd({ id, nome: cart[id].nome, preco: cart[id].preco }, qtd)} total={total} onClose={() => setOpen(false)} onDone={(n) => { setCart({}); setOpen(false); setToast(`Pedido #${n} enviado. Confirme no WhatsApp.`); setTimeout(() => setToast(''), 5000) }} />}
+      {open && <Checkout r={r} cart={cart} setQtd={(id, qtd) => setQtd({ id, nome: cart[id].nome, preco: cart[id].preco }, qtd)} total={total} onClose={() => setOpen(false)} onDone={(n) => { setCart({}); setOpen(false); setToast(`Pedido #${n}: confira se tocou em Enviar no WhatsApp.`); setTimeout(() => setToast(''), 5000) }} />}
       {toast && <div className="toast">{toast}</div>}
     </>
   )
@@ -200,7 +219,7 @@ function Checkout({ r, cart, setQtd, total, onClose, onDone }) {
     txt.push('', '_Enviado pelo cardápio digital_')
     const url = 'https://wa.me/' + soDigitos(r.whatsapp) + '?text=' + encodeURIComponent(txt.join('\n'))
     const w = window.open(url, '_blank', 'noopener'); if (!w) window.location.href = url
-    setOk(true); setMsg('Pedido registrado. Confirme o envio no WhatsApp.')
+    setOk(true); setMsg('Pedido registrado. Agora toque em Enviar na conversa do WhatsApp.')
     setTimeout(() => onDone(ped.numero), 1200)
   }
 
@@ -225,8 +244,8 @@ function Checkout({ r, cart, setQtd, total, onClose, onDone }) {
           <label className="f">Observações<textarea id="f-obs" value={f.obs} onChange={e => setF({ ...f, obs: e.target.value })} placeholder="Ex.: picanha com aipim, sem cebola" /></label>
           <p className="hint">Escolhas como batata ou aipim, cheddar ou catupiry e ponto da carne vão aqui.</p>
           <p className={'msg' + (ok ? ' ok' : '')}>{msg}</p>
-          <button className="btn" type="submit" disabled={busy} style={{ padding: 14, fontSize: 16 }}>{busy ? 'Registrando…' : 'Enviar pedido no WhatsApp'}</button>
-          <p className="hint">O WhatsApp abre com o pedido pronto. É só confirmar o envio.</p>
+          <div className="zap-aviso" role="note"><b>Último passo: toque em Enviar no WhatsApp</b><span>O WhatsApp abre com o pedido pronto. O restaurante só recebe depois que você tocar no botão de enviar da conversa.</span></div>
+          <button className="btn" type="submit" disabled={busy} style={{ padding: 14, fontSize: 16, minHeight: 48 }}>{busy ? 'Registrando…' : 'Enviar pedido no WhatsApp'}</button>
         </form>
       </div>
     </div>

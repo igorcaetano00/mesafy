@@ -53,8 +53,8 @@ function Hub() {
           <ol>
             <li>No <Link to="/prototipo/painel/precos">painel de preços</Link>, coloque o Ozzy em promoção e marque um item como indisponível.</li>
             <li>Abra o <Link to="/prototipo/cardapio">cardápio</Link>: a promoção e o item indisponível já aparecem.</li>
-            <li>Role até o banner entre categorias, adicione um lanche com adicionais e gere o pedido. Use o código 123456.</li>
-            <li>Veja a mensagem pronta para o WhatsApp e o número do pedido.</li>
+            <li>Role até o banner entre categorias, adicione um lanche com adicionais e envie o pedido. Use o código 123456.</li>
+            <li>Veja o número do pedido e a mensagem que foi para o WhatsApp.</li>
             <li>No <Link to="/prototipo/anunciante">painel do anunciante</Link>, a visualização do banner já foi contada.</li>
           </ol>
           <button type="button" className="hub-reset" onClick={() => { resetar(); try { sessionStorage.clear() } catch { /* ok */ } }}>Recomeçar a demonstração</button>
